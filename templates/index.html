@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online MRI Upload Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Online MRI Upload Form</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <!-- Name -->
+        <div class="row">
+            <div class="field">
+                <label>First Name</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <div class="field">
+                <label>Last Name</label>
+                <input type="text" name="last_name" required>
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="example@example.com" required>
+        </div>
+
+        <!-- Upload Box -->
+        <div class="upload-box" id="drop-area">
+            <input type="file" id="fileInput" name="file" required>
+            <p>☁️ Browse Files</p>
+            <span>Drag and drop files here</span>
+        </div>
+
+        <!-- Notes -->
+        <div class="field">
+            <label>Additional Notes</label>
+            <textarea name="notes"></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+<script>
+const dropArea = document.getElementById("drop-area");
+const fileInput = document.getElementById("fileInput");
+
+// Highlight on drag
+dropArea.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropArea.classList.add("active");
+});
+
+// Remove highlight
+dropArea.addEventListener("dragleave", () => {
+    dropArea.classList.remove("active");
+});
+
+// Drop file
+dropArea.addEventListener("drop", (e) => {
+    e.preventDefault();
+    fileInput.files = e.dataTransfer.files;
+    dropArea.classList.remove("active");
+});
+</script>
+
+</body>
+</html>
